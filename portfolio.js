@@ -744,52 +744,6 @@ initPresentations({
       4
     ]
   },
-  "eaglenav": {
-    "goal": "Help people with visual impairments judge how close objects are using a phone camera.",
-    "architecture": "Pairing object detections with depth samples",
-    "shape": "join",
-    "nodes": [
-      [
-        "EfficientDet",
-        "Boxes around visible objects"
-      ],
-      [
-        "Depth data",
-        "iPhone LiDAR or ARCore depth"
-      ],
-      [
-        "Depth filter",
-        "Select samples inside each box"
-      ],
-      [
-        "Distance estimate",
-        "Range to each detected object"
-      ]
-    ],
-    "design": "I used the median of valid LiDAR readings inside each box. This limits the effect of stray readings from a wall behind a car.",
-    "walk": "Measuring a parked car on an iPhone",
-    "steps": [
-      [
-        "Find the car",
-        "EfficientDet draws a box around the car in a video frame."
-      ],
-      [
-        "Sample the box",
-        "For valid depths of 4.0, 4.1 and 12 meters, the median is 4.1 meters."
-      ],
-      [
-        "Estimate its size",
-        "The Swift code combines distance, box dimensions and camera calibration to estimate width and height."
-      ]
-    ],
-    "result": "Live distance estimates on iOS and Android",
-    "impact": "I built the iPhone version in Swift and used Kotlin with the ARCore Depth API and OpenGL ES on Android. On-device controls let me compare models and confidence thresholds.",
-    "check": "Film a car partly hidden by a pole. Compare distance error and frame rate across model variants at the same confidence threshold.",
-    "art": [
-      "eaglenav",
-      0.5
-    ]
-  },
   "lightswarm": {
     "goal": "Let three light sensors choose a leader and replace it if it stops reporting.",
     "architecture": "How the ESP32s agree on a leader",
@@ -880,52 +834,6 @@ initPresentations({
     "art": [
       "whisper",
       0.5
-    ]
-  },
-  "virtual-interviewer": {
-    "goal": "Ask follow-up questions that reflect the job and what the candidate just said.",
-    "architecture": "Adaptive questions and automatic framing",
-    "shape": "pair",
-    "nodes": [
-      [
-        "Interview context",
-        "Job role and candidate answer"
-      ],
-      [
-        "Language model",
-        "Role-specific follow-up"
-      ],
-      [
-        "Face detection",
-        "Candidate position in frame"
-      ],
-      [
-        "WebGL video",
-        "Smooth pan and zoom"
-      ]
-    ],
-    "design": "I curated training examples and fine-tuned the model to write questions for specific roles. I reviewed the prompts for relevance, difficulty and fit with the job.",
-    "walk": "Following up on a debugging story",
-    "steps": [
-      [
-        "Set the role",
-        "An embedded software candidate describes a sensor that stopped sending readings."
-      ],
-      [
-        "Use the answer",
-        "The candidate mentions a timeout. The interviewer can ask how they chose its duration."
-      ],
-      [
-        "Review the question",
-        "Check whether the prompt tests debugging judgment and builds on the candidate’s explanation."
-      ]
-    ],
-    "result": "An interviewer that adapts to the candidate",
-    "impact": "At Elektos, I integrated model-generated follow-ups and built automatic framing that keeps the candidate in view as they move. I also added QR pairing for a phone camera.",
-    "check": "Give the model the same short answer for two different roles. Check whether each follow-up probes a skill relevant to that job.",
-    "art": [
-      0,
-      6
     ]
   },
   "calcsmart": {
@@ -1064,98 +972,6 @@ initPresentations({
     "art": [
       1,
       0
-    ]
-  },
-  "campus-routing": {
-    "goal": "Help visually impaired students choose a campus destination and follow pedestrian paths to it.",
-    "architecture": "Campus paths and obstacle warnings",
-    "shape": "pair",
-    "nodes": [
-      [
-        "OpenStreetMap",
-        "Custom campus footpaths"
-      ],
-      [
-        "Flutter app",
-        "Pedestrian route to destination"
-      ],
-      [
-        "Computer vision",
-        "Obstacles along the walk"
-      ],
-      [
-        "Obstacle warning",
-        "Alert during navigation"
-      ]
-    ],
-    "design": "I added campus walkways to the map so routes could follow paths between buildings. I also connected the navigation experience to computer vision for obstacle warnings.",
-    "walk": "Walking from a lecture hall to the library",
-    "steps": [
-      [
-        "Choose the library",
-        "A student uses the accessible destination selector to pick the campus library."
-      ],
-      [
-        "Follow a footpath",
-        "The route uses a mapped walkway that connects the lecture hall to the library."
-      ],
-      [
-        "Obstacle warning",
-        "A temporary barrier on the walkway is an example of a hazard the vision feature aims to flag."
-      ]
-    ],
-    "result": "Pedestrian routing in a cross-platform app",
-    "impact": "I contributed custom walking paths and obstacle warning integration to a Flutter and Dart navigation tool for visually impaired students.",
-    "check": "Test two building entrances close together. Check that the student can distinguish the destinations and that each route ends at the correct entrance.",
-    "art": [
-      1,
-      1
-    ]
-  },
-  "network-battles": {
-    "goal": "Keep two players on a local network in sync when TCP splits or combines their moves.",
-    "architecture": "Two clients share one battle state",
-    "shape": "join",
-    "nodes": [
-      [
-        "Player one",
-        "Sends framed moves over TCP"
-      ],
-      [
-        "Player two",
-        "Sends framed moves over TCP"
-      ],
-      [
-        "C server",
-        "Reads moves with POSIX sockets"
-      ],
-      [
-        "Battle state",
-        "Holds the shared game state"
-      ]
-    ],
-    "design": "I framed each variable-length move because TCP can split a message across reads. I kept the battle state on the server so both players share one version of events.",
-    "walk": "One move arrives in two pieces",
-    "steps": [
-      [
-        "Read a fragment",
-        "The first socket read ends partway through a move. The server needs more bytes before it can act."
-      ],
-      [
-        "Find the boundary",
-        "The next read contains the rest of that move and a second one. Framing marks where each move ends."
-      ],
-      [
-        "Apply both moves",
-        "The server processes the two complete moves in order and updates the shared battle state."
-      ]
-    ],
-    "result": "One server coordinates both players",
-    "impact": "The C server handles players joining, exchanging moves and disconnecting. Message framing lets it distinguish moves even when several arrive in a single read.",
-    "check": "Disconnect a player halfway through a move. Reconnect and check that the incomplete move never changes the battle state.",
-    "art": [
-      1,
-      2
     ]
   },
   "linux-desktop": {
@@ -2030,52 +1846,6 @@ initPresentations({
     "art": [
       3,
       2
-    ]
-  },
-  "swift-battles": {
-    "goal": "Let one person play a turn-based battle against a computer opponent on an iPhone.",
-    "architecture": "How Swift resolves an attack",
-    "shape": "join",
-    "nodes": [
-      [
-        "Chosen move",
-        "Attack and its type"
-      ],
-      [
-        "Characters",
-        "Combat stats and types"
-      ],
-      [
-        "Swift battle logic",
-        "Evaluates the type matchup"
-      ],
-      [
-        "Attack outcome",
-        "Result for this turn"
-      ]
-    ],
-    "design": "I combined character stats and type matchups in the attack calculation. The same move can have a different effect depending on the opponent.",
-    "walk": "One move against two opponents",
-    "steps": [
-      [
-        "Choose an attack",
-        "Pick a water attack from the character’s available moves."
-      ],
-      [
-        "Face a fire type",
-        "Resolve the attack against a fire opponent and record the outcome."
-      ],
-      [
-        "Change one variable",
-        "Repeat against a grass opponent with the same stats to isolate the effect of the type matchup."
-      ]
-    ],
-    "result": "A playable single-phone battle prototype",
-    "impact": "I implemented a computer opponent in Swift so a player could choose moves and play through a match on one iOS device.",
-    "check": "Give the computer opponent just one available move. Check that its turn resolves using that move and the same matchup rules as the player’s turn.",
-    "art": [
-      3,
-      3
     ]
   },
   "word-game": {

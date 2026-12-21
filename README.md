@@ -4,8 +4,8 @@
 
 I’m a master’s student in embedded and cyber-physical systems at UC Irvine. The portfolio includes a searchable project archive and three featured projects.
 
-- **EagleNav** pairs on-device object detection with depth measurements on iOS and Android.
 - **LightSwarm** lets you disconnect a simulated ESP32 leader and watch the remaining nodes elect a replacement.
+- **AnyLanguage** translates and narrates PDFs and answers questions with page citations.
 - **Whisper Overlay** transcribes or translates macOS audio locally and exports timed captions.
 
 ## Running the site
@@ -22,6 +22,6 @@ Entries live in the HTML as native `details` elements, so the full collection ca
 
 ## Project presentations
 
-Each project has a four-slide presentation and its own PDF in `slides/`. A link such as [EagleNav architecture](https://santhoshbuildz.github.io/#slides-eaglenav/2) opens the second slide. Readers can use arrow keys, swipe or choose a slide. The four stages cover the goal, conceptual architecture, worked example and outcome with a suggested test.
+Each project has a four-slide presentation and its own PDF in `slides/`. A link such as [LightSwarm architecture](https://santhoshbuildz.github.io/#slides-lightswarm/2) opens the second slide. Readers can use arrow keys, swipe or choose a slide. The four stages cover the goal, conceptual architecture, worked example and outcome with a suggested test.
 
 The data for each deck lives at the end of `portfolio.js`. Each slug matches a project in the archive and its PDF filename. The cover illustrations are pixel art. The diagrams describe the projects at a conceptual level.
