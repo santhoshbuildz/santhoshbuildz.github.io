@@ -19,3 +19,9 @@ GitHub Pages serves the root of the `main` branch. The pixel art illustrates the
 Use [the archive](https://santhoshbuildz.github.io/#archive) to find a project by skill or category. Each entry has a permanent fragment link, such as [ThermoPress](https://santhoshbuildz.github.io/#project-thermopress). The three featured projects are also searchable.
 
 Entries live in the HTML as native `details` elements, so the full collection can be read without JavaScript. To add a project, copy one entry, choose a unique `project-` ID and reuse one of the existing `data-area` values. Include alternate project names or technology names in `data-search`. The browser calculates result counts and handles filtering, sharing and deep links.
+
+## Project presentations
+
+Each project has a four-slide presentation and its own PDF in `slides/`. A link such as [EagleNav architecture](https://santhoshbuildz.github.io/#slides-eaglenav/2) opens the second slide. Readers can use arrow keys, swipe or choose a slide. The four stages cover the goal, conceptual architecture, worked example and outcome with a suggested test.
+
+The data for each deck lives at the end of `portfolio.js`. Each slug matches a project in the archive and its PDF filename. The cover illustrations are pixel art. The diagrams describe the projects at a conceptual level.

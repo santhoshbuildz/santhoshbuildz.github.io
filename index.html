@@ -17,8 +17,8 @@
     } catch {}
     document.documentElement.classList.add('js');
   </script>
-  <link rel="stylesheet" href="style.css?v=e46d109f19fb">
-  <script defer src="portfolio.js?v=eac0e2350a10"></script>
+  <link rel="stylesheet" href="style.css?v=70173543897d">
+  <script defer src="portfolio.js?v=bff8076b434b"></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -129,6 +129,15 @@
     <path fill="#fff1ba" d="M5 11h17v1H5z"/>
     <path fill="#ef9036" d="M3 18h17v1h-1v1H3z"/>
   </symbol>
+    <symbol id="presentation" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 4h20M4 4v12h16V4M12 16v5M8 21l4-3 4 3"/>
+        <path d="M10 7.4v5.2l4.4-2.6z" fill="currentColor" stroke-width="1"/>
+      </g>
+    </symbol>
+    <symbol id="deck-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="deck-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="deck-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 
     <symbol id="magnify" viewBox="0 0 24 24">
       <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></g>
@@ -181,7 +190,7 @@
           <h3>EagleNav</h3>
           <p>I built an offline tool that helps people with visual impairments identify nearby objects and estimate how far away they are.</p>
           <ul class="tags" aria-label="Technologies"><li>Swift</li><li>Kotlin</li><li>LiDAR</li><li>EfficientDet</li></ul>
-          <button class="details-link" data-project="eaglenav" aria-label="View EagleNav project" aria-haspopup="dialog">View project<svg aria-hidden="true"><use href="#plus"/></svg></button>
+          <div class="project-links"><button class="details-link" data-project="eaglenav" aria-label="View EagleNav project" aria-haspopup="dialog">View project<svg aria-hidden="true"><use href="#plus"/></svg></button><a class="slide-launch" href="#slides-eaglenav" data-slides="eaglenav" aria-label="View slides for EagleNav" aria-haspopup="dialog" title="View slides for EagleNav"><svg aria-hidden="true"><use href="#presentation"/></svg><span>View slides</span></a></div>
           <noscript><a class="text-link" href="https://github.com/santhoshbuildz/eagleNav">View EagleNav code</a></noscript>
         </article>
         <article class="project">
@@ -189,14 +198,14 @@
           <h3>LightSwarm</h3>
           <p>I programmed three ESP32 boards to elect a leader based on light intensity and pick a replacement after two seconds of silence.</p>
           <ul class="tags" aria-label="Technologies"><li>C++</li><li>ESP32</li><li>UDP</li><li>Python</li></ul>
-          <button class="details-link" data-project="lightswarm" aria-label="Try the LightSwarm simulation" aria-haspopup="dialog">Try the simulation<svg aria-hidden="true"><use href="#plus"/></svg></button>
+          <div class="project-links"><button class="details-link" data-project="lightswarm" aria-label="Try the LightSwarm simulation" aria-haspopup="dialog">Try the simulation<svg aria-hidden="true"><use href="#plus"/></svg></button><a class="slide-launch" href="#slides-lightswarm" data-slides="lightswarm" aria-label="View slides for LightSwarm" aria-haspopup="dialog" title="View slides for LightSwarm"><svg aria-hidden="true"><use href="#presentation"/></svg><span>View slides</span></a></div>
         </article>
         <article class="project">
           <div class="cover"><img width="1100" height="550" src="assets/whisper.webp" alt="Pixel art of a desktop computer displaying an audio waveform and captions"></div>
           <h3>Whisper Overlay</h3>
           <p>I built a macOS overlay that turns system audio into live captions or English translations. Speech recognition runs locally.</p>
           <ul class="tags" aria-label="Technologies"><li>Python</li><li>whisper.cpp</li><li>FFmpeg</li></ul>
-          <button class="details-link" data-project="whisper" aria-label="View Whisper Overlay project" aria-haspopup="dialog">View project<svg aria-hidden="true"><use href="#plus"/></svg></button>
+          <div class="project-links"><button class="details-link" data-project="whisper" aria-label="View Whisper Overlay project" aria-haspopup="dialog">View project<svg aria-hidden="true"><use href="#plus"/></svg></button><a class="slide-launch" href="#slides-streamscribe" data-slides="streamscribe" aria-label="View slides for StreamScribe (Whisper Overlay)" aria-haspopup="dialog" title="View slides for StreamScribe (Whisper Overlay)"><svg aria-hidden="true"><use href="#presentation"/></svg><span>View slides</span></a></div>
           <noscript><a class="text-link" href="https://github.com/santhoshbuildz/audiotee-whisper-overlay">View Whisper Overlay code</a></noscript>
         </article>
       </div>
@@ -210,6 +219,7 @@
           <input type="search" id="project-search" aria-label="Search projects or skills" placeholder="Search projects or skills" spellcheck="false" autocomplete="off" aria-controls="project-list">
         </label>
       </div>
+      <p class="slide-intro">Select a project for details or open its slides to explore the design.</p>
       <div class="filters" role="group" aria-label="Filter by field">
           <button data-filter="all" type="button" aria-pressed="true">All</button>
           <button data-filter="board" type="button" aria-pressed="false">Embedded</button>
@@ -229,11 +239,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-board"/></svg>
             <span class="entry-overview"><strong>ThermoPress</strong><span class="progress-label">In progress</span><span class="entry-summary">Closed-loop temperature and motor control for an automated tortilla press.</span></span>
             <span class="entry-tech"><span>C</span><span>STM32</span><span>FreeRTOS</span></span>
+            <a class="slide-launch" href="#slides-thermopress" data-slides="thermopress" aria-label="View slides for ThermoPress" aria-haspopup="dialog" title="View slides for ThermoPress"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I’m writing a state machine that coordinates the heaters, press motor and OLED display. It reads a MAX31855 thermocouple over SPI for the PID loop and controls the motor through a PWM-driven H-bridge. I log UART data in Python to tune the controller and test how the firmware handles faults.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/thermopress.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to ThermoPress"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -243,11 +255,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-ai"/></svg>
             <span class="entry-overview"><strong>AnyLanguage</strong><span class="entry-summary">Translates PDFs, narrates them and answers questions with page citations.</span></span>
             <span class="entry-tech"><span>Python</span><span>Ollama</span><span>ChromaDB</span></span>
+            <a class="slide-launch" href="#slides-anylanguage" data-slides="anylanguage" aria-label="View slides for AnyLanguage" aria-haspopup="dialog" title="View slides for AnyLanguage"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I built this desktop reader, also called LinguaRead, for both scanned and digital books. It extracts text with PyMuPDF or OCRmyPDF, translates it with NLLB-200 and narrates it with Piper. FFmpeg exports M4B, MP3 or WAV audio. For document search, I indexed passages in ChromaDB so a local model can answer a question and point back to the original page.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/anylanguage.pdf">Download slides (PDF)</a></noscript>
               <a class="entry-link" href="https://github.com/santhoshbuildz/anylanguagepdftoAudioBookconvertor" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>View code</a>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to AnyLanguage"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
@@ -258,11 +272,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-data"/></svg>
             <span class="entry-overview"><strong>Vehicle listings dashboard</strong><span class="entry-summary">Compares asking prices across 51,525 U.S. vehicle listings.</span></span>
             <span class="entry-tech"><span>pandas</span><span>Streamlit</span><span>Plotly</span></span>
+            <a class="slide-launch" href="#slides-vehicle-listings" data-slides="vehicle-listings" aria-label="View slides for Vehicle listings dashboard" aria-haspopup="dialog" title="View slides for Vehicle listings dashboard"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I checked for duplicates, standardized manufacturer names and flagged 7,892 listings with no mileage. I built charts to compare two brands by raw counts or percentages, so a larger inventory doesn’t dominate the comparison. In this dataset, asking price rose with model year and fell with mileage. The Spearman correlations were +0.59 and −0.48, respectively.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/vehicle-listings.pdf">Download slides (PDF)</a></noscript>
               <a class="entry-link" href="https://github.com/santhoshbuildz/car-sales-dashboard-final" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>View code</a>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Vehicle listings dashboard"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
@@ -273,11 +289,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-board"/></svg>
             <span class="entry-overview"><strong>Wireless pulse monitor</strong><span class="entry-summary">Streams timestamped pulse readings between two Raspberry Pis.</span></span>
             <span class="entry-tech"><span>Python</span><span>SPI</span><span>Bluetooth</span></span>
+            <a class="slide-launch" href="#slides-pulse-monitor" data-slides="pulse-monitor" aria-label="View slides for Wireless pulse monitor" aria-haspopup="dialog" title="View slides for Wireless pulse monitor"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I connected an analog pulse sensor to a 10-bit MCP3008 converter and read it over SPI at a target rate of 100 samples per second. The sender transmits readings over Bluetooth RFCOMM using BlueDot. If the connection drops, it tries again every three seconds so a new session can start without a manual restart.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/pulse-monitor.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Wireless pulse monitor"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -287,11 +305,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-code"/></svg>
             <span class="entry-overview"><strong>PantrySync</strong><span class="entry-summary">Turns grocery receipts into a shared pantry, recipe ideas and shopping lists.</span></span>
             <span class="entry-tech"><span>React Native</span><span>Swift</span><span>AWS</span></span>
+            <a class="slide-launch" href="#slides-pantrysync" data-slides="pantrysync" aria-label="View slides for PantrySync" aria-haspopup="dialog" title="View slides for PantrySync"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I used OCR to extract purchases from receipt photos and synced them to an AWS NoSQL database. A React Native client with a Swift bridge connects to the pantry through REST APIs. I used the ingredients on hand and the user’s preferences to generate recipes, nutrition estimates and a list of missing items.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/pantrysync.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to PantrySync"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -301,11 +321,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-ai"/></svg>
             <span class="entry-overview"><strong>EagleNav</strong><span class="entry-summary">Estimates the distance and size of objects in a live camera feed.</span></span>
             <span class="entry-tech"><span>Swift</span><span>Kotlin</span><span>LiDAR</span></span>
+            <a class="slide-launch" href="#slides-eaglenav" data-slides="eaglenav" aria-label="View slides for EagleNav" aria-haspopup="dialog" title="View slides for EagleNav"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I paired EfficientDet detections with depth samples from iPhone LiDAR and the Android ARCore Depth API. Filtering the readings inside each box reduced the influence of outliers. I also added model switching and threshold controls to compare accuracy and speed directly on a phone.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/eaglenav.pdf">Download slides (PDF)</a></noscript>
               <button class="details-link" type="button" data-project="eaglenav" aria-haspopup="dialog">Read case study</button>
               <a class="entry-link" href="https://github.com/santhoshbuildz/eagleNav" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>View code</a>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to EagleNav"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
@@ -317,11 +339,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-board"/></svg>
             <span class="entry-overview"><strong>LightSwarm</strong><span class="entry-summary">Three wireless light sensors choose a leader and recover when it stops responding.</span></span>
             <span class="entry-tech"><span>C++</span><span>ESP32</span><span>UDP</span></span>
+            <a class="slide-launch" href="#slides-lightswarm" data-slides="lightswarm" aria-label="View slides for LightSwarm" aria-haspopup="dialog" title="View slides for LightSwarm"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I connected each photoresistor to an ADC1 input so the ESP32 could sample light while using Wi-Fi. A Raspberry Pi 5 monitor validated incoming packets and tracked leadership changes. I tested all three boards by making each sensor the brightest in turn.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/lightswarm.pdf">Download slides (PDF)</a></noscript>
               <button class="details-link" type="button" data-project="lightswarm" aria-haspopup="dialog">Try the simulation</button>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to LightSwarm"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
@@ -332,11 +356,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-ai"/></svg>
             <span class="entry-overview"><strong>StreamScribe (Whisper Overlay)</strong><span class="entry-summary">Captions or translates macOS system audio on the device.</span></span>
             <span class="entry-tech"><span>Python</span><span>whisper.cpp</span><span>Metal</span></span>
+            <a class="slide-launch" href="#slides-streamscribe" data-slides="streamscribe" aria-label="View slides for StreamScribe (Whisper Overlay)" aria-haspopup="dialog" title="View slides for StreamScribe (Whisper Overlay)"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I captured 16 kHz PCM audio with AudioTee and ran speech recognition locally with Metal acceleration. I adjusted the amount of overlap between audio windows to balance response time against word recognition. The Tkinter window displays captions above the active application.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/streamscribe.pdf">Download slides (PDF)</a></noscript>
               <button class="details-link" type="button" data-project="whisper" aria-haspopup="dialog">Read case study</button>
               <a class="entry-link" href="https://github.com/santhoshbuildz/audiotee-whisper-overlay" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>View code</a>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to StreamScribe (Whisper Overlay)"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
@@ -348,11 +374,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-ai"/></svg>
             <span class="entry-overview"><strong>Elektos virtual interviewer</strong><span class="entry-summary">Adapts the next interview question to a candidate’s last response.</span></span>
             <span class="entry-tech"><span>Python</span><span>TypeScript</span><span>WebGL</span></span>
+            <a class="slide-launch" href="#slides-virtual-interviewer" data-slides="virtual-interviewer" aria-label="View slides for Elektos virtual interviewer" aria-haspopup="dialog" title="View slides for Elektos virtual interviewer"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>As an intern, I curated training examples, fine-tuned a language model and evaluated its questions for relevance, difficulty and fit with the role. On the video side, I built automatic framing with face detection and smooth digital pan and zoom. I also added QR pairing for a phone camera during room scans.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/virtual-interviewer.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Elektos virtual interviewer"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -362,11 +390,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-ai"/></svg>
             <span class="entry-overview"><strong>CalcSmart</strong><span class="entry-summary">Converts photographed equations into LaTeX before a language model solves them.</span></span>
             <span class="entry-tech"><span>Python</span><span>OpenCV</span><span>Mathpix</span></span>
+            <a class="slide-launch" href="#slides-calcsmart" data-slides="calcsmart" aria-label="View slides for CalcSmart" aria-haspopup="dialog" title="View slides for CalcSmart"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>Misread symbols can change an entire equation. I converted images to grayscale, segmented the relevant regions and sent them through Mathpix OCR. I compared the resulting GPT answers with a baseline that used the model alone. The REST interface handles retries and returns structured JSON.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/calcsmart.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to CalcSmart"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -376,11 +406,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-ai"/></svg>
             <span class="entry-overview"><strong>GPU image processing</strong><span class="entry-summary">Runs image filters, edge detection and color adjustments in parallel.</span></span>
             <span class="entry-tech"><span>CUDA</span><span>GPU computing</span></span>
+            <a class="slide-launch" href="#slides-cuda-image-processing" data-slides="cuda-image-processing" aria-label="View slides for GPU image processing" aria-haspopup="dialog" title="View slides for GPU image processing"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I built a CUDA framework to distribute image processing across GPU threads. I implemented filtering, edge detection and color adjustment operations and compared their processing times with CPU implementations.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/cuda-image-processing.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to GPU image processing"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -390,11 +422,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-ai"/></svg>
             <span class="entry-overview"><strong>Audio-to-text batch transcriber</strong><span class="entry-summary">Transcribes long recordings in 30-second segments.</span></span>
             <span class="entry-tech"><span>Python</span><span>Whisper API</span></span>
+            <a class="slide-launch" href="#slides-batch-transcriber" data-slides="batch-transcriber" aria-label="View slides for Audio-to-text batch transcriber" aria-haspopup="dialog" title="View slides for Audio-to-text batch transcriber"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I built a command-line tool to split a long recording into sequential clips, submit each clip to the speech API and reassemble the output in order. Logging, retries and temporary file cleanup make it easier to diagnose an interrupted run.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/batch-transcriber.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Audio-to-text batch transcriber"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -404,11 +438,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-code"/></svg>
             <span class="entry-overview"><strong>Accessible campus navigation</strong><span class="entry-summary">Maps pedestrian routes to campus destinations for visually impaired students.</span></span>
             <span class="entry-tech"><span>Flutter</span><span>Dart</span><span>OpenStreetMap</span></span>
+            <a class="slide-launch" href="#slides-campus-routing" data-slides="campus-routing" aria-label="View slides for Accessible campus navigation" aria-haspopup="dialog" title="View slides for Accessible campus navigation"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I worked on a cross-platform campus navigation tool with accessible destination selection. I integrated custom pedestrian paths into the campus map and connected the routing experience with computer vision for obstacle warnings.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/campus-routing.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Accessible campus navigation"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -418,11 +454,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-cloud"/></svg>
             <span class="entry-overview"><strong>LAN battle simulator</strong><span class="entry-summary">Keeps two players in sync through a C server on a local network.</span></span>
             <span class="entry-tech"><span>C</span><span>POSIX sockets</span><span>TCP/IP</span></span>
+            <a class="slide-launch" href="#slides-network-battles" data-slides="network-battles" aria-label="View slides for LAN battle simulator" aria-haspopup="dialog" title="View slides for LAN battle simulator"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>TCP delivers a stream of bytes, so a single read can contain only part of a move or several moves together. I framed variable-length messages and kept the authoritative battle state on the server. The server handles both clients joining, exchanging moves and disconnecting.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/network-battles.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to LAN battle simulator"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -432,11 +470,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-cloud"/></svg>
             <span class="entry-overview"><strong>Linux cloud desktop</strong><span class="entry-summary">A remote Linux workspace accessible from a Mac.</span></span>
             <span class="entry-tech"><span>Linux</span><span>X2Go</span><span>AWS</span></span>
+            <a class="slide-launch" href="#slides-linux-desktop" data-slides="linux-desktop" aria-label="View slides for Linux cloud desktop" aria-haspopup="dialog" title="View slides for Linux cloud desktop"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I configured a Linux server on AWS and set up an X2Go desktop session. That let me use graphical Linux applications from macOS while the desktop environment ran on the cloud server.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/linux-desktop.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Linux cloud desktop"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -446,11 +486,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-cloud"/></svg>
             <span class="entry-overview"><strong>LaTeX converter API</strong><span class="entry-summary">Connects a Node.js conversion app to a Python web service.</span></span>
             <span class="entry-tech"><span>Flask</span><span>SQLAlchemy</span><span>Postman</span></span>
+            <a class="slide-launch" href="#slides-latex-api" data-slides="latex-api" aria-label="View slides for LaTeX converter API" aria-haspopup="dialog" title="View slides for LaTeX converter API"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I built REST endpoints in Flask for a LaTeX converter and used SQLAlchemy for database operations. I tested requests in Postman on both macOS and a Linux virtual machine, covering create, read, update and delete operations.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/latex-api.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to LaTeX converter API"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -460,11 +502,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-cloud"/></svg>
             <span class="entry-overview"><strong>Personal cloud storage API</strong><span class="entry-summary">Uploads, downloads and shares files through a Linux server.</span></span>
             <span class="entry-tech"><span>Python</span><span>Linux</span></span>
+            <a class="slide-launch" href="#slides-personal-cloud" data-slides="personal-cloud" aria-label="View slides for Personal cloud storage API" aria-haspopup="dialog" title="View slides for Personal cloud storage API"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I implemented the server-side interface for personal file storage. The Python API exposes three operations so clients can add files, retrieve them later and share them without working directly on the server.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/personal-cloud.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Personal cloud storage API"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -474,11 +518,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-cloud"/></svg>
             <span class="entry-overview"><strong>Computer architecture simulator</strong><span class="entry-summary">Visualizes how CPU scheduling and memory allocation work.</span></span>
             <span class="entry-tech"><span>Java</span><span>Simulation</span></span>
+            <a class="slide-launch" href="#slides-architecture" data-slides="architecture" aria-label="View slides for Computer architecture simulator" aria-haspopup="dialog" title="View slides for Computer architecture simulator"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I modeled the way processes compete for processor time and memory. The interactive simulation makes it possible to follow scheduling decisions alongside changes in memory allocation.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/architecture.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Computer architecture simulator"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -488,11 +534,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-cloud"/></svg>
             <span class="entry-overview"><strong>VoIP traffic analysis</strong><span class="entry-summary">Follows a voice call from connection setup to hang-up.</span></span>
             <span class="entry-tech"><span>Wireshark</span><span>SIP</span><span>RTP</span></span>
+            <a class="slide-launch" href="#slides-voip" data-slides="voip" aria-label="View slides for VoIP traffic analysis" aria-haspopup="dialog" title="View slides for VoIP traffic analysis"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I analyzed call traffic in Wireshark, following SIP messages through call setup, management and termination. I then examined the RTP packets that carried the audio to distinguish call signaling from the media stream.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/voip.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to VoIP traffic analysis"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -502,11 +550,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-cloud"/></svg>
             <span class="entry-overview"><strong>Screenshot cleanup utility</strong><span class="entry-summary">Automates end-of-month cleanup of accumulated screenshots.</span></span>
             <span class="entry-tech"><span>C++</span><span>File management</span></span>
+            <a class="slide-launch" href="#slides-screenshot-cleanup" data-slides="screenshot-cleanup" aria-label="View slides for Screenshot cleanup utility" aria-haspopup="dialog" title="View slides for Screenshot cleanup utility"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I wrote a utility that targets saved screenshots at the end of each month. The project focused on automating a recurring storage task while limiting the cleanup to one type of file.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/screenshot-cleanup.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Screenshot cleanup utility"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -516,11 +566,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-data"/></svg>
             <span class="entry-overview"><strong>Sales tax analysis</strong><span class="entry-summary">Compares tax data across U.S. states.</span></span>
             <span class="entry-tech"><span>Python</span><span>Matplotlib</span><span>Seaborn</span></span>
+            <a class="slide-launch" href="#slides-sales-tax" data-slides="sales-tax" aria-label="View slides for Sales tax analysis" aria-haspopup="dialog" title="View slides for Sales tax analysis"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I wrote a Python routine to group sales tax records by state. I used Matplotlib and Seaborn to chart differences between states.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/sales-tax.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Sales tax analysis"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -530,11 +582,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-data"/></svg>
             <span class="entry-overview"><strong>SQL inventory manager</strong><span class="entry-summary">Tracks stock levels, purchases and sales in a relational database.</span></span>
             <span class="entry-tech"><span>SQL</span><span>Relational modeling</span></span>
+            <a class="slide-launch" href="#slides-sql-inventory" data-slides="sql-inventory" aria-label="View slides for SQL inventory manager" aria-haspopup="dialog" title="View slides for SQL inventory manager"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I designed a schema that connects stock records with sales and procurement data. It lets the person reviewing an inventory level look at the transactions that affected it.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/sql-inventory.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to SQL inventory manager"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -544,11 +598,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-data"/></svg>
             <span class="entry-overview"><strong>Investment portfolio dashboard</strong><span class="entry-summary">Brings stock, bond and cryptocurrency prices into one Tableau view.</span></span>
             <span class="entry-tech"><span>Tableau</span><span>Financial APIs</span></span>
+            <a class="slide-launch" href="#slides-financial-dashboard" data-slides="financial-dashboard" aria-label="View slides for Investment portfolio dashboard" aria-haspopup="dialog" title="View slides for Investment portfolio dashboard"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I connected market data sources to a dashboard for exploring a personal portfolio. I built calculated fields and parameters in Tableau so the viewer could change the inputs and examine different parts of the portfolio.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/financial-dashboard.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Investment portfolio dashboard"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -558,11 +614,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-data"/></svg>
             <span class="entry-overview"><strong>Trading strategy prototype</strong><span class="entry-summary">Explores market indicators and historical backtests in Python.</span></span>
             <span class="entry-tech"><span>Python</span><span>pandas</span><span>QuantConnect</span></span>
+            <a class="slide-launch" href="#slides-trading-bot" data-slides="trading-bot" aria-label="View slides for Trading strategy prototype" aria-haspopup="dialog" title="View slides for Trading strategy prototype"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I worked on a trading bot prototype that connects to the Interactive Brokers API. I processed price data with pandas, plotted indicators with Matplotlib and used QuantConnect to backtest the rules against historical data.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/trading-bot.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Trading strategy prototype"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -572,11 +630,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-code"/></svg>
             <span class="entry-overview"><strong>Real-time chat</strong><span class="entry-summary">A desktop chat client with rooms and online presence.</span></span>
             <span class="entry-tech"><span>Java</span><span>WebSocket</span><span>Swing</span></span>
+            <a class="slide-launch" href="#slides-web-chat" data-slides="web-chat" aria-label="View slides for Real-time chat" aria-haspopup="dialog" title="View slides for Real-time chat"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I built the client interface in Java Swing so people could join rooms, see who was online and send messages. I used the Java WebSocket API for two-way communication, allowing the server to deliver incoming messages over the same connection.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/web-chat.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Real-time chat"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -586,11 +646,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-code"/></svg>
             <span class="entry-overview"><strong>Desktop recipe organizer</strong><span class="entry-summary">Stores recipes with photos and exports printable shopping lists.</span></span>
             <span class="entry-tech"><span>.NET</span><span>WPF</span><span>PDF</span></span>
+            <a class="slide-launch" href="#slides-recipe-desktop" data-slides="recipe-desktop" aria-label="View slides for Desktop recipe organizer" aria-haspopup="dialog" title="View slides for Desktop recipe organizer"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I designed a desktop editor for ingredients, instructions and recipe photos. The PDF export lets a cook print a recipe or take a shopping list to the store without reopening the application.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/recipe-desktop.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Desktop recipe organizer"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -600,11 +662,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-code"/></svg>
             <span class="entry-overview"><strong>Step-by-step math solver</strong><span class="entry-summary">Shows students the steps between a problem and its solution.</span></span>
             <span class="entry-tech"><span>JavaScript</span><span>Webpack</span><span>Grunt</span></span>
+            <a class="slide-launch" href="#slides-math-solver" data-slides="math-solver" aria-label="View slides for Step-by-step math solver" aria-haspopup="dialog" title="View slides for Step-by-step math solver"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I wrote the browser-side calculation logic and used Webpack to bundle the math libraries. I configured Grunt to run accuracy checks on the algorithms as part of the development workflow.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/math-solver.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Step-by-step math solver"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -614,11 +678,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-code"/></svg>
             <span class="entry-overview"><strong>Full-stack task manager</strong><span class="entry-summary">Saves and organizes tasks through a React interface and REST API.</span></span>
             <span class="entry-tech"><span>React</span><span>Node.js</span><span>MongoDB</span></span>
+            <a class="slide-launch" href="#slides-task-manager" data-slides="task-manager" aria-label="View slides for Full-stack task manager" aria-haspopup="dialog" title="View slides for Full-stack task manager"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I built the task interface in React and implemented REST endpoints in Node.js. The server handles database operations in MongoDB so the task list persists between visits.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/task-manager.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Full-stack task manager"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -628,11 +694,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-code"/></svg>
             <span class="entry-overview"><strong>Interactive task list</strong><span class="entry-summary">A browser-based task management exercise in jQuery.</span></span>
             <span class="entry-tech"><span>JavaScript</span><span>jQuery</span></span>
+            <a class="slide-launch" href="#slides-jquery-tasks" data-slides="jquery-tasks" aria-label="View slides for Interactive task list" aria-haspopup="dialog" title="View slides for Interactive task list"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I built an interactive task list using jQuery to update the interface as users worked. I also wrote unit tests for the core task-management behavior.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/jquery-tasks.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Interactive task list"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -642,11 +710,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-cloud"/></svg>
             <span class="entry-overview"><strong>URL shortener</strong><span class="entry-summary">Creates compact links and redirects visitors to the original destination.</span></span>
             <span class="entry-tech"><span>Perl</span><span>HTTP</span></span>
+            <a class="slide-launch" href="#slides-short-links" data-slides="short-links" aria-label="View slides for URL shortener" aria-haspopup="dialog" title="View slides for URL shortener"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I wrote a Perl service that maps a short link to a longer destination URL. A browser request for the short link goes to the web server, which redirects the visitor to the saved address.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/short-links.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to URL shortener"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -656,11 +726,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-code"/></svg>
             <span class="entry-overview"><strong>Binary calculator</strong><span class="entry-summary">An early browser project for practicing binary arithmetic.</span></span>
             <span class="entry-tech"><span>JavaScript</span><span>HTML</span><span>CSS</span></span>
+            <a class="slide-launch" href="#slides-binary-calculator" data-slides="binary-calculator" aria-label="View slides for Binary calculator" aria-haspopup="dialog" title="View slides for Binary calculator"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I used HTML and CSS to build the calculator buttons and wrote the binary arithmetic functions in JavaScript. The exercise connected button input to a result displayed on the page.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/binary-calculator.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Binary calculator"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -670,11 +742,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-code"/></svg>
             <span class="entry-overview"><strong>Personal portfolio</strong><span class="entry-summary">A responsive home for my projects, source code and engineering experience.</span></span>
             <span class="entry-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></span>
+            <a class="slide-launch" href="#slides-portfolio" data-slides="portfolio" aria-label="View slides for Personal portfolio" aria-haspopup="dialog" title="View slides for Personal portfolio"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I built my first portfolio to present projects on different screen sizes. This version adds a searchable archive, a day and night landscape and an interactive simulation of a wireless network losing its leader. GitHub Pages serves the site without a build step.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/portfolio.pdf">Download slides (PDF)</a></noscript>
               <a class="entry-link" href="https://github.com/santhoshbuildz/santhoshbuildz.github.io" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>View code</a>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Personal portfolio"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
@@ -685,11 +759,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-games"/></svg>
             <span class="entry-overview"><strong>BusinessMan</strong><span class="entry-summary">A multiplayer property trading game with server-side rules.</span></span>
             <span class="entry-tech"><span>Ruby on Rails</span><span>React</span><span>Cypress</span></span>
+            <a class="slide-launch" href="#slides-businessman" data-slides="businessman" aria-label="View slides for BusinessMan" aria-haspopup="dialog" title="View slides for BusinessMan"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I built a Monopoly-style game engine in Ruby to track turns, handle property purchases, calculate rent and apply random card effects. I exposed the game state through a Rails API and tested complete turns and transactions through the browser.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/businessman.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to BusinessMan"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -699,11 +775,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-games"/></svg>
             <span class="entry-overview"><strong>iOS battle simulator</strong><span class="entry-summary">A turn-based battle prototype with a computer opponent.</span></span>
             <span class="entry-tech"><span>Swift</span><span>iOS</span></span>
+            <a class="slide-launch" href="#slides-swift-battles" data-slides="swift-battles" aria-label="View slides for iOS battle simulator" aria-haspopup="dialog" title="View slides for iOS battle simulator"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I implemented a Pokémon battle simulator in Swift. The battle logic combines character stats, available moves and type matchups to resolve an attack. A computer-controlled opponent makes it possible to play a match on one phone.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/swift-battles.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to iOS battle simulator"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -713,11 +791,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-games"/></svg>
             <span class="entry-overview"><strong>JavaFX word game</strong><span class="entry-summary">A desktop word puzzle with dictionary lookup and difficulty settings.</span></span>
             <span class="entry-tech"><span>Kotlin</span><span>JavaFX</span><span>JUnit</span></span>
+            <a class="slide-launch" href="#slides-word-game" data-slides="word-game" aria-label="View slides for JavaFX word game" aria-haspopup="dialog" title="View slides for JavaFX word game"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I wrote the guessing logic for a Wordle-style game and connected it to a JavaFX interface. I added dictionary lookups and multiple difficulty levels, then used JUnit to check the game logic.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/word-game.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to JavaFX word game"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -727,11 +807,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-games"/></svg>
             <span class="entry-overview"><strong>3D data renderer</strong><span class="entry-summary">Uses ray tracing to visualize multidimensional data.</span></span>
             <span class="entry-tech"><span>C++</span><span>Ray tracing</span></span>
+            <a class="slide-launch" href="#slides-ray-tracing" data-slides="ray-tracing" aria-label="View slides for 3D data renderer" aria-haspopup="dialog" title="View slides for 3D data renderer"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I implemented a C++ ray tracer for rendering data in 3D. I connected the renderer to a machine learning model so I could explore high-dimensional data as a visual scene.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/ray-tracing.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to 3D data renderer"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -741,11 +823,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-games"/></svg>
             <span class="entry-overview"><strong>Virtual gallery</strong><span class="entry-summary">A walkable 3D space for exploring digital exhibits.</span></span>
             <span class="entry-tech"><span>Direct3D</span><span>3D graphics</span></span>
+            <a class="slide-launch" href="#slides-virtual-gallery" data-slides="virtual-gallery" aria-label="View slides for Virtual gallery" aria-haspopup="dialog" title="View slides for Virtual gallery"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I built a gallery environment in Direct3D and added navigation so visitors could move through the space and view the exhibits from different positions.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/virtual-gallery.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Virtual gallery"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -755,11 +839,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-games"/></svg>
             <span class="entry-overview"><strong>EscapeQuest</strong><span class="entry-summary">A browser-based escape room built around a sequence of puzzles.</span></span>
             <span class="entry-tech"><span>C#</span><span>ASP.NET</span></span>
+            <a class="slide-launch" href="#slides-escapequest" data-slides="escapequest" aria-label="View slides for EscapeQuest" aria-haspopup="dialog" title="View slides for EscapeQuest"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I built a single-room challenge in C# and ASP.NET. Players solve a set of puzzles to complete the room, giving the application a clear end condition.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/escapequest.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to EscapeQuest"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -769,11 +855,13 @@
             <svg class="entry-icon" aria-hidden="true"><use href="#pixel-games"/></svg>
             <span class="entry-overview"><strong>Tower defense</strong><span class="entry-summary">Combines tower placement, enemy movement and waves of opponents.</span></span>
             <span class="entry-tech"><span>Unity</span><span>C++</span></span>
+            <a class="slide-launch" href="#slides-tower-defense" data-slides="tower-defense" aria-label="View slides for Tower defense" aria-haspopup="dialog" title="View slides for Tower defense"><svg aria-hidden="true"><use href="#presentation"/></svg><span>Slides</span></a>
             <svg class="entry-toggle" aria-hidden="true"><use href="#plus"/></svg>
           </summary>
           <div class="entry-more">
             <p>I integrated tower placement with the logic that spawns enemy waves. I worked on pathfinding and enemy behavior so opponents could move through the level as each wave progressed.</p>
             <div class="entry-actions">
+              <noscript><a class="entry-link" href="slides/tower-defense.pdf">Download slides (PDF)</a></noscript>
               <button class="entry-link copy-project" type="button" aria-label="Copy link to Tower defense"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
             </div>
           </div>
@@ -891,6 +979,77 @@
         <a class="button solid" href="https://github.com/santhoshbuildz/audiotee-whisper-overlay" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>View on GitHub</a>
       </div>
     </div>
+  </dialog>
+  <dialog id="slides" aria-label="Project presentation">
+    <div class="deck-bar">
+      <div class="deck-name"><svg aria-hidden="true"><use href="#presentation"/></svg><span></span></div>
+      <div class="deck-tools">
+        <button type="button" id="deck-share" aria-label="Copy slide link" title="Copy slide link"><svg aria-hidden="true"><use href="#chain"/></svg><span>Copy link</span></button>
+        <a id="deck-pdf" aria-label="Download slides as PDF" title="Download slides as PDF" download><svg aria-hidden="true"><use href="#deck-download"/></svg><span>PDF</span></a>
+        <button type="button" id="deck-full" aria-label="Full screen" title="Full screen"><svg aria-hidden="true"><use href="#deck-expand"/></svg></button>
+        <button type="button" id="deck-close" aria-label="Close presentation" title="Close presentation" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <div id="deck-screen" tabindex="0" role="region" aria-label="Current slide">
+      <section class="slide slide-cover">
+        <div class="deck-intro">
+          <p class="deck-label" id="deck-area"></p>
+          <h2 id="deck-title"></h2>
+          <p id="deck-goal"></p>
+          <p class="deck-author">Santhosh Kumar Sharoff</p>
+        </div>
+        <div class="deck-picture" aria-hidden="true"><div></div></div>
+      </section>
+      <section class="slide slide-map" hidden>
+        <p class="deck-label">Conceptual architecture</p>
+        <h2 id="deck-architecture"></h2>
+        <div id="deck-map">
+          <svg aria-hidden="true" class="map-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path fill="var(--accent)" d="M0 0L10 5 0 10 2 5Z"/>
+              </marker>
+            </defs>
+            <g></g>
+          </svg>
+          <div class="map-point"></div><div class="map-point"></div>
+          <div class="map-point"></div><div class="map-point"></div>
+        </div>
+        <p id="deck-design"></p>
+      </section>
+      <section class="slide slide-walk" hidden>
+        <p class="deck-label">Worked example</p>
+        <h2 id="deck-walk"></h2>
+        <ol id="deck-steps"></ol>
+      </section>
+      <section class="slide slide-end" hidden>
+        <p class="deck-label" id="deck-outcome">Outcome</p>
+        <h2 id="deck-result"></h2>
+        <p id="deck-impact"></p>
+        <div class="end-detail">
+          <h3>What I’d test next</h3>
+          <p id="deck-check"></p>
+        </div>
+        <div class="end-stack"><span id="deck-stack"></span><a class="text-link" id="deck-code" target="_blank" rel="noopener noreferrer" hidden>View code</a></div>
+      </section>
+    </div>
+    <div class="deck-controls">
+      <button id="deck-prev" type="button" aria-label="Previous slide"><svg aria-hidden="true"><use href="#deck-arrow"/></svg><span>Previous</span></button>
+      <div class="deck-track" role="group" aria-label="Choose slide">
+        <button type="button" aria-label="Overview" title="Overview"></button>
+        <button type="button" aria-label="Architecture" title="Architecture"></button>
+        <button type="button" aria-label="Worked example" title="Worked example"></button>
+        <button type="button" aria-label="Outcome" title="Outcome"></button>
+      </div>
+      <span class="deck-position"></span>
+      <button id="deck-next" type="button"><span>Next</span><svg aria-hidden="true"><use href="#deck-arrow"/></svg></button>
+    </div>
+    <div class="deck-message" hidden>
+      <input type="text" aria-label="Slide address" readonly hidden>
+      <span role="status"></span>
+      <button type="button" aria-label="Dismiss link" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="deck-sr" aria-live="polite" aria-atomic="true"></div>
   </dialog>
 </body>
 </html>
