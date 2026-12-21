@@ -1,0 +1,296 @@
+:root {
+  color-scheme: light;
+  --ink: #102829;
+  --body: #394a4a;
+  --paper: #fffdf7;
+  --muted: #586764;
+  --line: #dcded5;
+  --accent: #a8411e;
+  --orange: #ed682e;
+  --tag: #edf1e9;
+  --sky: #fceccb;
+  --sky-art: url("assets/hero.webp");
+  --action: #102b2b;
+  --action-hover: #244849;
+  --button-text: #fffdf6;
+  --green: #18704e;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+[data-theme="night"] {
+  color-scheme: dark;
+  --ink: #f6f3e6;
+  --body: #c4d0da;
+  --paper: #071527;
+  --muted: #aabccb;
+  --line: #27394b;
+  --accent: #ffad78;
+  --orange: #ff8b49;
+  --tag: #152a40;
+  --sky: #010e27;
+  --sky-art: url("assets/night.webp");
+  --action: #ffb27a;
+  --action-hover: #ffcc9f;
+  --button-text: #08192c;
+  --green: #70edb2;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth; scroll-padding-top:1rem}
+body,h1,h2,h3,p,ul {margin:0}
+body {background:var(--paper); color:var(--ink); font-size:1rem; line-height:1.55}
+body:has(dialog[open]) {overflow:hidden}
+::selection {background:#ffc481; color:#0f2729}
+a {color:inherit; text-decoration:none}
+button {background:none; border:0; color:inherit; font:inherit; padding:0; cursor:pointer}
+:focus-visible {outline:3px solid #168ea5; outline-offset:5px; border-radius:4px}
+img,svg {display:block; max-width:100%}
+svg {width:1.35rem; height:1.35rem; flex-shrink:0}
+.icons {position:absolute; width:0; height:0; overflow:hidden}
+.skip {position:fixed; top:-6rem; left:1rem; padding:.75rem 1.5rem; z-index:20; background:var(--paper)}
+.skip:focus {top:1rem}
+.wrap {width:min(84%,81rem); margin-inline:auto}
+h1,h2,h3 {line-height:1.06; letter-spacing:-.045em}
+h2 {font-size:clamp(2rem,2.7vw,2.7rem)}
+h3 {font-size:1.55rem}
+.text-link,.social,.details-link,.button,.icon-button,.wordmark {display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-weight:600; line-height:1.25}
+.button,.icon-button {transition:background .18s,color .18s,transform .18s}
+.button {padding:0 1.45rem; min-height:3.15rem; border-radius:.55rem; white-space:nowrap; letter-spacing:-.015em}
+.solid {background:var(--action); color:var(--button-text)}
+.solid:hover {background:var(--action-hover); transform:translateY(-2px)}
+.outline {border:1.5px solid currentColor}
+.outline:hover {color:var(--paper); background:var(--ink); border-color:var(--ink)}
+.text-link {font-size:.95rem; text-decoration:underline; text-underline-offset:.32rem; text-decoration-thickness:1px}
+.social {min-height:2.75rem; letter-spacing:-.02em}
+.social svg {width:1.42rem; height:1.42rem}
+.social:hover,.text-link:hover,.details-link:hover,nav a:hover {color:var(--accent)}
+.icon-button {width:2.75rem; height:2.75rem; border-radius:50%}
+.icon-button:hover {background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.actions {display:flex; align-items:center; gap:clamp(1.5rem,2.1vw,2.125rem); flex-wrap:wrap}
+
+/* The landscape extends underneath the navigation. At narrow widths the
+   lookout sits below the introduction, with more sky above the mountains. */
+.hero {position:relative; isolation:isolate; overflow:clip; background:var(--sky); min-height:clamp(38rem,46.7vw,52rem)}
+.scene {position:absolute; inset:0; background-image:var(--sky-art); background-size:100% 100%; z-index:-1}
+.beacon {position:absolute; top:17.9%; left:83.2%; width:clamp(3px,.28vw,6px); aspect-ratio:1; transform:translate(-50%,-50%); animation:signal 1.7s ease-in-out 2; border-radius:50%}
+@keyframes signal {
+  0%,60%,100% {background:transparent; box-shadow:0 0 0 0 transparent}
+  80% {background:white; box-shadow:0 0 6px 2px #fff6c0,0 0 13px 4px #ff3b13}
+}
+.header {display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding-top:clamp(1.6rem,2.1vw,2.35rem); position:relative; z-index:2}
+.wordmark {width:4.35rem; height:2.75rem; justify-content:flex-start}
+.wordmark svg {width:100%; height:auto}
+nav,.tools {display:flex; align-items:center}
+nav {gap:clamp(1.75rem,2.9vw,3.1rem); font-weight:500; letter-spacing:-.015em}
+nav a {padding:.7rem 0}
+.tools {gap:1rem; justify-self:end}
+.resume {min-height:2.68rem; padding:0 1.1rem; font-size:.98rem; border-radius:.5rem}
+.resume svg {width:1.12rem; height:1.12rem}
+.menu,.theme,.night-icon,[data-theme="night"] .day-icon {display:none}
+.js .theme,[data-theme="night"] .night-icon {display:inline-flex}
+.intro {margin-top:clamp(2.85rem,3.85vw,5.25rem); padding-bottom:7.2rem}
+.availability {display:flex; align-items:center; gap:.7rem; font:500 .905rem/1.45 var(--mono); letter-spacing:-.025em}
+.availability::before {content:""; display:inline-block; background:#238356; width:.6rem; height:.6rem; box-shadow:0 0 0 4px #23835621; border-radius:50%; margin-inline:4px 0}
+[data-theme="night"] .availability::before {background:var(--green); box-shadow:0 0 0 4px #70edb225}
+h1 {font-size:clamp(4.15rem,6.62vw,7.1rem); line-height:.97; letter-spacing:-.071em; margin:.235em 0 .25em -.045em; font-weight:700}
+.period {display:inline-block; background:var(--orange); width:.126em; height:.126em; margin-left:.05em}
+.lede {font-size:clamp(1.22rem,1.55vw,1.62rem); line-height:1.44; letter-spacing:-.02em}
+.intro .actions {margin-top:clamp(1.55rem,2.12vw,2.5rem); gap:1.1rem}
+.intro .button {margin-right:.35rem}
+.intro .social {font-size:0; gap:0; width:2.2rem}
+.intro .social svg {width:1.6rem; height:1.6rem}
+
+/* Project index */
+.projects {padding:clamp(3.1rem,4.2vw,4.6rem) 0 clamp(4rem,6.2vw,7rem)}
+.section-title {display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:clamp(1.6rem,2.25vw,2.4rem)}
+.section-title h2 {display:flex; align-items:center; gap:.42em}
+.folder {width:.97em; height:.85em; shape-rendering:crispEdges}
+[data-theme="night"] .folder {color:#050c17}
+.showcase {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.25rem,2.05vw,2.25rem)}
+.project {display:flex; flex-direction:column; align-items:flex-start; position:relative}
+.cover {overflow:hidden; border-radius:.85rem; width:100%; aspect-ratio:1.82; background-color:var(--tag)}
+.cover img {width:100%; height:100%; object-fit:cover; transition:transform .35s}
+.project:has(.details-link:hover) img {transform:scale(1.04)}
+.project h3 {margin:1.4rem 0 .75rem; font-size:clamp(1.52rem,1.87vw,1.95rem)}
+.project p,.rows p,.dialog-copy p,.contact p {color:var(--body); text-wrap:pretty; line-height:1.62}
+.project p {margin-bottom:1.15rem}
+.tags {list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:.4rem; margin-top:auto}
+.tags li {background:var(--tag); color:var(--body); font:normal .815rem/1.4 var(--mono); padding:.23rem .48rem; border-radius:.3rem}
+.details-link {display:none; gap:.42rem; min-height:2.7rem; font-size:.98rem; margin-top:.7rem}
+.js .details-link {display:inline-flex}
+.details-link svg {width:1.1rem; height:1.1rem; transition:transform .2s}
+.details-link:hover svg {transform:rotate(90deg)}
+.project .details-link::after {content:""; position:absolute; inset:0; border-radius:.7rem}
+.project .details-link:focus-visible::after {outline:2px solid #168ea5; outline-offset:6px}
+
+/* Experience, education and contact */
+.lower {border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 2fr; gap:3vw; padding-block:clamp(4rem,6.2vw,7rem)}
+.rows {max-width:47rem}
+.rows p {letter-spacing:-.01em; font-size:1.09rem; margin-top:.85rem}
+.job-head {display:flex; justify-content:space-between; align-items:center; gap:.75rem}
+.rows .date {font:normal .88rem/1.5 var(--mono); color:var(--muted); margin:0}
+.rows .role {color:var(--ink); font-weight:500; margin-top:.35rem}
+.job+.job {border-top:1px solid var(--line); margin-top:2.375rem; padding-top:2.375rem}
+.about-copy>p:first-child {margin-top:-.2rem}
+.education {display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; margin-top:2.3rem}
+.education h3 {font-size:1.22rem; letter-spacing:-.026em}
+.education p {margin:.5rem 0; font-size:1rem}
+.contact {background:var(--sky); padding-block:clamp(4.25rem,6.7vw,8rem); position:relative; isolation:isolate; overflow:hidden}
+.contact::before {content:""; position:absolute; inset:0; background:var(--sky-art) no-repeat right 37% / cover; z-index:-2}
+.contact::after {content:""; position:absolute; inset:0; background:linear-gradient(90deg,var(--sky) 0%,var(--sky) 36%,transparent 65%); z-index:-1}
+.contact h2 {font-size:clamp(2.8rem,5vw,5.6rem); letter-spacing:-.065em}
+.contact p {font-size:1.15rem; margin-block:1.3rem 1.75rem; max-width:min(45%,31rem); color:var(--ink)}
+footer {display:flex; align-items:center; gap:1.45rem; padding-block:2rem}
+footer .wordmark {width:3.2rem}
+footer span {color:var(--muted); font-size:.93rem}
+footer .text-link {margin-left:auto}
+
+/* Native dialogs handle focus trapping, keyboard dismissal and screen readers. */
+dialog {position:fixed; margin:auto; width:min(92%,41rem); max-height:89vh; max-height:89dvh; padding:0; border:0; border-radius:1.1rem; background:var(--paper); color:var(--ink); overscroll-behavior:contain}
+dialog::backdrop {background:#00161fd1}
+dialog[open] {animation:appear .18s ease-out}
+@keyframes appear {from {opacity:.4; transform:translateY(8px)}}
+dialog form {position:sticky; top:0; height:0; z-index:1}
+.close {position:absolute; top:1rem; right:1rem; background:var(--paper); box-shadow:0 1px 5px #00161f22}
+.close:hover {background:var(--tag)}
+dialog>img {width:100%; height:auto; max-height:25vh; object-fit:cover}
+.dialog-copy {padding:clamp(1.4rem,4.5vw,2.45rem)}
+.dialog-copy h2 {font-size:2.3rem}
+.dialog-copy h3 {font-size:1.18rem; letter-spacing:-.02em; margin-top:1.55rem}
+.dialog-copy p {margin-top:.8rem}
+.dialog-copy .actions {margin-top:1.6rem; gap:1rem 1.4rem}
+.dialog-copy .button {min-height:2.85rem; font-size:.98rem; padding:0 1.15rem}
+.swarm h2 {margin-right:2.4rem}
+.simulation {margin:1.5rem 0; background:var(--tag); border-radius:.75rem; padding:clamp(1rem,3vw,1.45rem)}
+.simulation h3 {margin:0}
+.simulation p {color:var(--body); margin-top:.55rem; line-height:1.45}
+.nodes {display:grid; margin-top:1rem; grid-template-columns:repeat(3,1fr); gap:.5rem; font-family:var(--mono); font-size:.875rem}
+.nodes div {display:grid; border:1.5px solid var(--line); border-radius:.5rem; padding:.7rem .15rem; text-align:center; background:var(--paper)}
+.nodes strong {font-size:1.45rem}
+.nodes small {font-size:.8rem}
+.nodes .leader {color:var(--green); border-color:var(--green)}
+.nodes .missing {color:var(--accent); border-color:currentColor}
+.nodes .offline {color:var(--muted)}
+.timer {height:4px; background:var(--line); margin-block:1rem; overflow:hidden; border-radius:1rem}
+.timer::before {display:block; content:""; background:var(--green); height:100%; transform-origin:left}
+.timer.waiting::before {animation:countdown 2s linear forwards; background:var(--orange)}
+@keyframes countdown {to {transform:scaleX(0)}}
+#result {min-height:2.9em; color:var(--ink)}
+.simulation .actions {margin-top:.75rem}
+.simulation button:disabled {opacity:.58; cursor:default; transform:none}
+#reset {min-height:2.75rem}
+
+@media (min-width:1900px) {
+  .scene {height:100%; width:100%; background-size:cover; background-position:center 42%}
+  .beacon {display:none}
+  .intro {margin-top:5.2rem}
+  .hero {min-height:51rem}
+  .hero::before {content:""; position:absolute; z-index:0; inset:0; background:linear-gradient(90deg,var(--sky) 0%,var(--sky) 29%,transparent 53%)}
+  .intro {position:relative}
+}
+@media (max-width:1180px) {
+  .wrap {width:87%}
+  .hero {min-height:36rem}
+  .scene {top:auto; height:49vw; mask-image:linear-gradient(transparent,black 13%)}
+  .intro {margin-top:3rem}
+  .header {padding-top:1.25rem}
+  .contact::after {background:linear-gradient(90deg,var(--sky) 0%,var(--sky) 39%,transparent 68%)}
+  .contact p {max-width:54%}
+}
+@media (max-width:980px) {
+  .header {grid-template-columns:auto 1fr auto}
+  nav {justify-self:center; gap:1.6rem}
+  .tools {gap:.6rem}
+  .hero {min-height:36.75rem}
+  .scene {height:54vw; width:115%; left:-12%}
+  .intro {margin-top:3.2rem}
+  .hero::before {content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(120deg,var(--sky) 25%,transparent 56%)}
+  .project p {font-size:1rem}
+  .tags li {font-size:.77rem; padding:.2rem .4rem}
+  .lower {grid-template-columns:1fr 2.35fr}
+  .education {gap:1.5rem}
+}
+@media (max-width:800px) {
+  .wrap {width:89%}
+  .js .menu {display:inline-flex}
+  .tools {gap:.5rem}
+  .header {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  nav {order:3; width:100%; padding-top:1rem}
+  .js nav {display:none; position:absolute; top:calc(100% + .75rem); width:100%; background:var(--paper); border-radius:.85rem; padding:.5rem; box-shadow:0 12px 45px #04141b30; border:1px solid var(--line)}
+  .js nav.open {display:flex; flex-direction:column; align-items:stretch; gap:0}
+  .js nav a {padding:.8rem 1.1rem; border-radius:.55rem}
+  .js nav a:hover {background:var(--tag)}
+  .hero {min-height:unset}
+  .intro {margin-top:3.3rem; padding-bottom:28vw}
+  h1 {font-size:clamp(3.6rem,8vw,4.25rem)}
+  .scene {height:57vw; width:132%; left:-23%}
+  .showcase {grid-template-columns:1fr; gap:2.5rem; max-width:38rem; margin-inline:auto}
+  .section-title {max-width:38rem; margin-inline:auto}
+  .project h3 {font-size:1.75rem}
+  .project p {font-size:1.08rem}
+  .tags li {font-size:.83rem}
+  .cover {aspect-ratio:2}
+  .lower {grid-template-columns:1fr; gap:2rem; max-width:38rem}
+  .contact::before {background-size:115% auto; background-position:right bottom; mask-image:linear-gradient(transparent 7%,black 60%)}
+  .contact::after {background:linear-gradient(90deg,var(--sky) 0%,var(--sky) 41%,transparent 72%)}
+  .contact p {max-width:59%}
+  .contact {padding-block:3.75rem}
+  .contact .actions {align-items:flex-start; gap:.85rem; flex-direction:column}
+}
+@media (max-width:640px) {
+  .header {padding-top:.9rem}
+  .wordmark {width:3.55rem}
+  nav {gap:.95rem; font-size:.88rem}
+  .tools {gap:.36rem}
+  .menu {margin-right:-.55rem}
+  .resume {min-height:2.4rem; font-size:.9rem; padding:0 .78rem; gap:.36rem}
+  .resume svg {height:1rem; width:1rem}
+  .intro {margin-top:2.5rem; padding-bottom:49vw}
+  .availability {font-size:.82rem}
+  h1 {font-size:clamp(2.74rem,12.14vw,4.3rem); margin:.38em 0 .32em -.042em}
+  .lede {font-size:clamp(1.02rem,4.25vw,1.19rem)}
+  .intro .actions {margin-top:1.2rem; gap:1.15rem}
+  .button.solid {min-height:2.86rem; font-size:.95rem; padding-inline:1.15rem}
+  .scene {width:156%; height:65vw; left:-52%; mask-image:linear-gradient(transparent,black 15%)}
+  .hero::before {display:none}
+  .section-title {margin-bottom:1.45rem}
+  .section-title h2 {font-size:clamp(1.45rem,6.5vw,2rem); gap:.36em}
+  .section-title .text-link {font-size:.85rem; white-space:nowrap}
+  .projects {padding-block:2.45rem 3.2rem}
+  .job-head {flex-wrap:wrap; gap:.4rem}
+  .rows .date {font-size:.81rem}
+  .rows .role {font-size:1rem}
+  .rows p,.contact p,.project p {font-size:1rem}
+  .education {grid-template-columns:1fr}
+  .contact {padding:3.2rem 0 49vw}
+  .contact p {max-width:25rem; margin-block:1rem 1.4rem}
+  .contact::before {background-size:155% auto; background-position:92% bottom; mask-image:linear-gradient(transparent 12%,black 28%); height:65vw; top:auto}
+  .contact::after {display:none}
+  .contact .actions {gap:.72rem}
+  .contact .download {font-size:.95rem}
+  .lower {padding-block:3.2rem}
+  footer {gap:1rem; padding-block:1.45rem}
+  footer .wordmark {display:none}
+  footer span,footer .text-link {font-size:.82rem}
+  .dialog-copy h2 {font-size:1.85rem}
+  .dialog-copy .actions {gap:.5rem 1rem}
+  .dialog-copy .button {font-size:.89rem; padding-inline:.9rem}
+  .swarm {padding-inline:1.05rem}
+  .simulation .actions {gap:1rem}
+  .simulation p {font-size:.97rem}
+  .nodes span,.nodes small {font-size:.75rem}
+  .nodes strong {font-size:1.18rem}
+}
+@media (max-width:380px) {
+  .section-title .text-link {display:none}
+  .availability {font-size:.76rem}
+  .intro .actions {gap:.7rem}
+  .intro .button {margin-right:0}
+  .lede {font-size:1rem}
+  .simulation {padding:.75rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {animation:none!important; transition:none!important}
+}
