@@ -1756,52 +1756,6 @@ initPresentations({
       1
     ]
   },
-  "portfolio": {
-    "goal": "Help recruiters find a project by skill, inspect the engineering choices and share a direct link.",
-    "architecture": "How a skill search narrows the archive",
-    "shape": "join",
-    "nodes": [
-      [
-        "Search box",
-        "Takes a project name or skill"
-      ],
-      [
-        "Field filter",
-        "Selects an engineering area"
-      ],
-      [
-        "JavaScript",
-        "Matches archive entries"
-      ],
-      [
-        "Project list",
-        "Shows projects with details"
-      ]
-    ],
-    "design": "I built search and filtering into the page with JavaScript. GitHub Pages can serve the HTML, CSS and scripts directly without a build step.",
-    "walk": "Find an embedded C++ project",
-    "steps": [
-      [
-        "Search by language",
-        "Type C++ into the project archive’s search box."
-      ],
-      [
-        "Narrow the field",
-        "Select Embedded and open LightSwarm to see how three ESP32 boards elect a leader."
-      ],
-      [
-        "Try the simulation",
-        "Disconnect the leader and watch the other boards choose a replacement after two seconds."
-      ]
-    ],
-    "result": "From skill search to a working simulation",
-    "impact": "Visitors can filter projects by field, explore a wireless network simulation and copy a link to a specific project on desktop or mobile.",
-    "check": "On a phone, search for C++ and select Embedded. Copy the LightSwarm link and open it in a fresh tab to check that it reaches the right project.",
-    "art": [
-      "hero",
-      0.82
-    ]
-  },
   "businessman": {
     "goal": "Keep property ownership and rent payments consistent across players in an online board game.",
     "architecture": "A property purchase through the Rails API",
