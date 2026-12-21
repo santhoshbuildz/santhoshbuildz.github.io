@@ -130,3 +130,160 @@ function initLightSwarm() {
 }
 
 initLightSwarm();
+
+// All entries stay readable without JavaScript. Filtering adds a compact
+// initial view, multi-word search and stable links to individual projects.
+function initArchive() {
+  const archive = document.getElementById('archive');
+  const search = archive.querySelector('#project-search');
+  const filters = [...archive.querySelectorAll('[data-filter]')];
+  const total = archive.querySelector('#project-total');
+  const clear = archive.querySelector('#clear-filters');
+  const empty = archive.querySelector('#nothing-found');
+  const more = archive.querySelector('#more-projects');
+  const top = archive.querySelector('#archive-top');
+  const compactSize = 6;
+
+  const normalize = text => text.normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[-‐‑–—/]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  const areas = new Map(filters.map(button => [button.dataset.filter, button.textContent]));
+  const entries = [...archive.querySelectorAll('.entry')].map(el => {
+    const area = el.dataset.area;
+    const fields = ['strong', '.entry-summary', '.entry-tech', 'p'].map(selector => {
+      const field = el.querySelector(selector);
+      return selector === '.entry-tech'
+        ? [...field.children].map(tag => tag.textContent).join(' ')
+        : field.textContent;
+    });
+    const index = normalize([...fields, areas.get(area), el.dataset.search].join(' '))
+      .replace(/\bjavascript\b/g, 'javascript js')
+      .replace(/\bapis\b/g, 'apis api');
+    return { el, area, index, words: new Set(index.split(/[^a-z0-9+#]+/)) };
+  });
+
+  let category = 'all';
+  let expanded = false;
+  const oneWordSkills = new Set(['c', 'r', 'c#', 'c++', 'java', 'ai', 'ml', 'sql', 'go', 'js', 'ui', 'api']);
+
+  function render() {
+    const terms = normalize(search.value).split(' ').filter(Boolean);
+    const filtering = category !== 'all' || terms.length > 0;
+    const showAll = filtering || expanded;
+    let matches = 0;
+    let visible = 0;
+    for (const project of entries) {
+      const match = (category === 'all' || project.area === category) &&
+        terms.every(term => oneWordSkills.has(term) ? project.words.has(term) : project.index.includes(term));
+      if (match) matches++;
+      project.el.hidden = !match || (!showAll && matches > compactSize);
+      if (project.el.hidden) project.el.open = false;
+      else visible++;
+    }
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+    total.textContent = visible === 0 ? 'No projects found' :
+      visible + ' of ' + entries.length + ' projects';
+    clear.hidden = !filtering;
+    empty.hidden = matches > 0;
+    more.hidden = filtering || matches <= compactSize;
+    more.textContent = expanded ? 'Show fewer projects' : 'Show all ' + entries.length + ' projects';
+    more.setAttribute('aria-expanded', String(expanded));
+    top.hidden = visible <= compactSize;
+  }
+
+  function changeFilter(next) {
+    category = next;
+    expanded = false;
+    render();
+  }
+
+  for (const button of filters) {
+    button.addEventListener('click', () => {
+      category = button.dataset.filter;
+      expanded = category === 'all';
+      render();
+    });
+  }
+  document.querySelector('.archive-jump').addEventListener('click', () => {
+    search.value = '';
+    category = 'all';
+    expanded = true;
+    render();
+  });
+  search.addEventListener('input', () => changeFilter(category));
+  clear.addEventListener('click', () => {
+    search.value = '';
+    changeFilter('all');
+    search.focus({preventScroll: true});
+  });
+
+  more.addEventListener('click', () => {
+    expanded = !expanded;
+    render();
+    if (expanded) {
+      const next = entries[compactSize].el;
+      next.querySelector('summary').focus({preventScroll: true});
+      next.scrollIntoView({block:'nearest'});
+    } else {
+      search.focus({preventScroll: true});
+      archive.scrollIntoView({block:'start'});
+    }
+  });
+
+  // Expand hidden targets before scrolling when someone follows a share link.
+  function revealLinkedProject() {
+    const target = entries.find(project => '#' + project.el.id === location.hash);
+    if (!target) return;
+    search.value = '';
+    category = 'all';
+    expanded = true;
+    render();
+    target.el.open = true;
+    target.el.querySelector('summary').focus({preventScroll:true});
+    target.el.scrollIntoView({block:'start', behavior:'instant'});
+  }
+  window.addEventListener('hashchange', revealLinkedProject);
+  for (const link of document.querySelectorAll('a[href^="#project-"]')) {
+    link.addEventListener('click', () => {
+      if (link.hash === location.hash) revealLinkedProject();
+    });
+  }
+
+  for (const button of archive.querySelectorAll('.copy-project')) {
+    const label = button.querySelector('span');
+    const entry = button.closest('.entry');
+    let feedback;
+    button.addEventListener('click', async () => {
+      const url = 'https://santhoshbuildz.github.io/#' + entry.id;
+      try {
+        await navigator.clipboard.writeText(url);
+        label.textContent = 'Link copied';
+        button.setAttribute('aria-label', 'Link copied');
+        clearTimeout(feedback);
+        feedback = setTimeout(() => {
+          label.textContent = 'Copy link';
+          button.setAttribute('aria-label', 'Copy link to ' + entry.querySelector('strong').textContent);
+        }, 2200);
+      } catch {
+        // Offline browsers and restricted clipboard contexts still get a URL.
+        let fallback = entry.querySelector('input');
+        if (!fallback) {
+          fallback = document.createElement('input');
+          fallback.readOnly = true;
+          fallback.value = url;
+          fallback.setAttribute('aria-label', 'Project link');
+          entry.querySelector('.entry-more').append(fallback);
+        }
+        fallback.focus();
+        fallback.select();
+      }
+    });
+  }
+
+  render();
+  revealLinkedProject();
+}
+
+initArchive();
